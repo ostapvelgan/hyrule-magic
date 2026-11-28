@@ -1,0 +1,22 @@
+Infinite Magic v1.0
+License: GPL-3.0-only. See the included unmodified GNU GPL version 3 text.
+PixelSage — Hyrule HUD Suite: project direction, integration, compatibility work,
+user gameplay testing and distribution. OpenAI Codex assisted implementation,
+adaptation, debugging, packaging and documentation.
+Modifications dated 2026-11-21: v1.0 distribution/source/license preparation.
+The existing gameplay instructions/logic are preserved. No game files or saves
+are modified by creating this package. No game assets or native game executable
+are included. A shared listing does not merge the independently installed mods.
+
+MelianLuthien — Original Wayfarer magic-refill implementation adapted for
+Infinite Magic. https://github.com/MelianLuthien/Wayfarer
+Pinned review revision: 5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6; original imported revision unknown.
+Actor identification, cadence, state gates, magic reads, component refill and
+stored-current top-up are substantial adaptations. PixelSage's native adapter
+uses HHS guest-call helpers and a separate installer/patch namespace.
+Wayfarer acknowledges Hookshot research and Hyrule Cheat Menu hook-layout
+research by fxbii.dev. No collaboration or endorsement is implied.
+Selected upstream references retain original headers; they are not a complete
+Wayfarer build or source for the separate missing Lichii module. The inherited
+Infinite Magic code is GPL version 3 only; a later-version grant was not found.
+Shared HHS helpers retain GPL-3.0-or-later notices, exercised under version 3 here.

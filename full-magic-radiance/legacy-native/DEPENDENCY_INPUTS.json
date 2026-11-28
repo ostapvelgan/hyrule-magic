@@ -1,0 +1,20 @@
+{
+  "longshot-3x": {
+    "host/hos.h": "a85ea5d1f083ad22f0f0d8a70489804c0eed14b4354c2e979b49dffa8d0b2474",
+    "nx2/make_game.py": "56bfcc6f0f4579ddc862624ecc1cfe9b8523bcc1a756aecc8acde0d0b07484d3",
+    "nx2/lift.py": "6fb6b46659b6907666aacadf4394da92a02472a9234bb64a5d50c38f7d6735e7",
+    "nx2/guest_locals.py": "dc4128c69ab04aedbbc2f4660e13e5a23c20edbedce04fa365aa99182deb8719"
+  },
+  "hookshot-builder-3.0.2": {
+    "host/hos.h": "6e02881f2c3648b0b87164e0eae34c97a1df2c3064a15f81bd19c86e148008b3",
+    "nx2/make_game.py": "b885060cb1753596bc695256533e033dc863e485cac49fa879e4e696d9a19db0",
+    "nx2/lift.py": "4b700bd7260c4228cf93157e1474d7f9aeb3cc8b6c0e9b951fe695167a49ea26",
+    "nx2/guest_locals.py": "502e5f0d8038efbf3a8d8146c3e32e4edf16c90573a02811291358b100a87772"
+  },
+  "licenses": {
+    "Hookshot": "GPL-3.0-or-later; external, not bundled",
+    "Longshot": "GPL-3.0-or-later; external, not bundled",
+    "toolchains": "External general-purpose tools; not bundled",
+    "rendering_sdks": "Not bundled; optional port-specific dependencies not audited for redistribution"
+  }
+}

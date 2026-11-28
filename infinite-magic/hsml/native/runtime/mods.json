@@ -1,0 +1,180 @@
+{
+    "about":  "Runtime (HSML) builds of the Hyrule HUD Suite mods: the native gameplay sources unchanged, plus runtime/hhs_rt.c and a site table generated from the same nx2/hhs_sites/*.json. Paths starting with src: are under native/src, rt: under native/runtime.",
+    "mods":  [
+                 {
+                     "id":  "time",
+                     "name":  "HUD of Time",
+                     "version":  "1.4",
+                     "dll":  "HudOfTime.dll",
+                     "sources":  [
+                                     "src:core/longshot/host/hhs_core.c",
+                                     "src:core/longshot/host/hhs_notify.c",
+                                     "src:mods/time/longshot/host/hhs_time.c",
+                                     "rt:mods/time/time_rt.c"
+                                 ],
+                     "include":  [
+                                     "rt:mods/time",
+                                     "src:mods/time/longshot/host",
+                                     "src:core/longshot/host"
+                                 ],
+                     "sites":  [
+                                   "src:mods/time/longshot/nx2/hhs_sites/time.json"
+                               ],
+                     "prepare":  "hhs_time_rt_prepare",
+                     "zstd":  true,
+                     "variants":  [
+                                      {
+                                          "id":  "12h",
+                                          "label":  "12 Hour",
+                                          "include":  "src:mods/time/variants/12h/longshot/host"
+                                      },
+                                      {
+                                          "id":  "24h",
+                                          "label":  "24 Hour",
+                                          "include":  "src:mods/time/variants/24h/longshot/host"
+                                      }
+                                  ]
+                 },
+                 {
+                     "id":  "infmagic",
+                     "name":  "Infinite Magic",
+                     "version":  "1.0",
+                     "dll":  "InfiniteMagic.dll",
+                     "stub_all_sources":  true,
+                     "sources":  [
+                                     "rt:mods/infinite-magic/upstream/pmagic_core.c",
+                                     "rt:mods/infinite-magic/upstream/pmagic_infinite_magic.c"
+                                 ],
+                     "include":  [
+                                     "rt:mods/infinite-magic/upstream"
+                                 ],
+                     "sites":  [
+                                   "rt:mods/infinite-magic/upstream/infinite-magic.json"
+                               ],
+                     "variants":  [
+                                      {
+                                          "id":  "standard",
+                                          "label":  "Standard"
+                                      }
+                                  ]
+                 },
+                 {
+                     "id":  "radiance",
+                     "name":  "Full Magic Radiance",
+                     "version":  "1.0",
+                     "dll":  "FullMagicRadiance.dll",
+                     "stub_all_sources":  true,
+                     "sources":  [
+                                     "rt:mods/full-magic-radiance/upstream/pmagic_core.c",
+                                     "rt:mods/full-magic-radiance/upstream/pmagic_magic_radiance.c",
+                                     "rt:mods/full-magic-radiance/radiance_rt.c"
+                                 ],
+                     "include":  [
+                                     "rt:mods/full-magic-radiance/upstream"
+                                 ],
+                     "sites":  [
+                                   "rt:mods/full-magic-radiance/radiance-runtime.json"
+                               ],
+                     "variants":  [
+                                      {
+                                          "id":  "standard",
+                                          "label":  "Standard"
+                                      }
+                                  ]
+                 },
+                 {
+                     "id":  "rupee",
+                     "name":  "Always-On Rupee Counter",
+                     "version":  "1.2",
+                     "dll":  "AlwaysOnRupee.dll",
+                     "stub_all_sources":  true,
+                     "sources":  [
+                                     "src:core/longshot/host/hhs_core.c",
+                                     "src:core/longshot/host/hhs_notify.c",
+                                     "src:mods/rupee/longshot/host/hhs_rupee.c",
+                                     "rt:mods/rupee/rupee_rt.c"
+                                 ],
+                     "include":  [
+                                     "src:mods/rupee/longshot/host",
+                                     "src:core/longshot/host"
+                                 ],
+                     "sites":  [
+                                   "rt:mods/rupee/rupee-runtime.json"
+                               ],
+                     "variants":  [
+                                      {
+                                          "id":  "current-only",
+                                          "label":  "Current Only",
+                                          "include":  "src:mods/rupee/variants/current-only/longshot/host"
+                                      },
+                                      {
+                                          "id":  "current-max",
+                                          "label":  "Current \u0026 Max",
+                                          "include":  "src:mods/rupee/variants/current-max/longshot/host"
+                                      }
+                                  ]
+                 },
+                 {
+                     "id":  "armory",
+                     "name":  "Hyrule Armory",
+                     "version":  "1.1",
+                     "dll":  "HyruleArmory.dll",
+                     "sources":  [
+                                     "src:core/longshot/host/hhs_core.c",
+                                     "src:core/longshot/host/hhs_notify.c",
+                                     "src:mods/armory/longshot/host/hhs_armory.c"
+                                 ],
+                     "include":  [
+                                     "src:mods/armory/longshot/host",
+                                     "src:core/longshot/host"
+                                 ],
+                     "sites":  [
+                                   "src:mods/armory/longshot/nx2/hhs_sites/armory.json"
+                               ],
+                     "variants":  [
+                                      {
+                                          "id":  "nintendo",
+                                          "label":  "Nintendo",
+                                          "include":  "src:mods/armory/variants/nintendo/longshot/host",
+                                          "romfs":  "src:mods/armory/variants/nintendo/mods/Hyrule Armory/romfs"
+                                      },
+                                      {
+                                          "id":  "playstation",
+                                          "label":  "PlayStation",
+                                          "include":  "src:mods/armory/variants/playstation/longshot/host",
+                                          "romfs":  "src:mods/armory/variants/playstation/mods/Hyrule Armory/romfs"
+                                      },
+                                      {
+                                          "id":  "xbox",
+                                          "label":  "Xbox",
+                                          "include":  "src:mods/armory/variants/xbox/longshot/host",
+                                          "romfs":  "src:mods/armory/variants/xbox/mods/Hyrule Armory/romfs"
+                                      }
+                                  ]
+                 },
+                 {
+                     "id":  "sync",
+                     "name":  "Hyrule Armory Sync",
+                     "version":  "1.1",
+                     "dll":  "HyruleArmorySync.dll",
+                     "sources":  [
+                                     "src:core/longshot/host/hhs_core.c",
+                                     "src:core/longshot/host/hhs_notify.c",
+                                     "src:mods/armory-sync/longshot/host/hhs_sync.c"
+                                 ],
+                     "include":  [
+                                     "src:mods/armory-sync/longshot/host",
+                                     "src:core/longshot/host"
+                                 ],
+                     "sites":  [
+                                   "src:mods/armory-sync/longshot/nx2/hhs_sites/armory-sync.json"
+                               ],
+                     "variants":  [
+                                      {
+                                          "id":  "standard",
+                                          "label":  "Standard"
+                                      }
+                                  ]
+                 }
+             ]
+}

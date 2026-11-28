@@ -1,0 +1,60 @@
+{
+  "revision": "5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6",
+  "records": [
+    {
+      "file": "Wayfarer/LICENSE",
+      "url": "https://raw.githubusercontent.com/MelianLuthien/Wayfarer/5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6/LICENSE",
+      "sha256": "e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052"
+    },
+    {
+      "file": "Wayfarer/README.md",
+      "url": "https://raw.githubusercontent.com/MelianLuthien/Wayfarer/5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6/README.md",
+      "sha256": "e57de60a0bcdeff9421aaef4b8492f7f9a9104b7d918b7528e5c267e051cc493"
+    },
+    {
+      "file": "Wayfarer/src/wayfarer.c",
+      "url": "https://raw.githubusercontent.com/MelianLuthien/Wayfarer/5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6/src/wayfarer.c",
+      "sha256": "2f8a5b621c77532de86355e619fd7b09c3af7f09263fff26fe7e42e29e949884"
+    },
+    {
+      "file": "Wayfarer/src/cheats.h",
+      "url": "https://raw.githubusercontent.com/MelianLuthien/Wayfarer/5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6/src/cheats.h",
+      "sha256": "497a0dddcc31e276c775a16b2a65e98992268644a7aa128d7d84bffef6f177dc"
+    },
+    {
+      "file": "Wayfarer/src/link.ld",
+      "url": "https://raw.githubusercontent.com/MelianLuthien/Wayfarer/5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6/src/link.ld",
+      "sha256": "18a58cb0cbead518548f63338875d42be6301bf791ec91bd378fc13e2e740dbb"
+    },
+    {
+      "file": "Wayfarer/tools/build.py",
+      "url": "https://raw.githubusercontent.com/MelianLuthien/Wayfarer/5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6/tools/build.py",
+      "sha256": "5e51f91da7fc88c2257a19713754002c197943b1235ca5a5fea32aaf116af2e3"
+    },
+    {
+      "file": "Wayfarer/tools/mkips.py",
+      "url": "https://raw.githubusercontent.com/MelianLuthien/Wayfarer/5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6/tools/mkips.py",
+      "sha256": "18275e265246de6057012a663f1d322b322cca170900cb8296cc177d48d90b47"
+    },
+    {
+      "file": "Wayfarer/docs/RESEARCH.md",
+      "url": "https://raw.githubusercontent.com/MelianLuthien/Wayfarer/5d1a4a07ae4a892f5dfcccf4d1d743fb7601e1d6/docs/RESEARCH.md",
+      "sha256": "471dfe3bb41db49d79ac8514d551d2f3699f268c1e24c90ec40df305dfd706b3"
+    },
+    {
+      "file": "GameBanana/wiki-1835.json",
+      "url": "https://gamebanana.com/apiv11/Wiki/1835?_csvProperties=_sName,_sText",
+      "sha256": "81594dc885da213e23c0214c31b22af11da50c9697721c7898897a267155af69"
+    },
+    {
+      "file": "GameBanana/wiki-2058.json",
+      "url": "https://gamebanana.com/apiv11/Wiki/2058?_csvProperties=_sName,_sText",
+      "sha256": "d16ad6a82599f05eb8e7af803693e76dd3978ae1665312115438cfe9295062bd"
+    },
+    {
+      "file": "GameBanana/wiki-2014.json",
+      "url": "https://gamebanana.com/apiv11/Wiki/2014?_csvProperties=_sName,_sText",
+      "sha256": "35bf4c03632fba01ab6a7c04756e55014eee3f943dcbdb98002c9326896e9a28"
+    }
+  ]
+}

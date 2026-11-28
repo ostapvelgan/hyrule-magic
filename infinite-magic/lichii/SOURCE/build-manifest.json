@@ -1,0 +1,163 @@
+{
+  "candidate": "lichii-sourced-replacement-01",
+  "original_source_recovered": false,
+  "gameplay": "NOT TESTED",
+  "main_build": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "module_sha256": "d552b04aec0494396124d8130ec3d0fcbc3cba66f2fea8cf55d9e15b8fbd0f46",
+  "ips_sha256": "9035592ca3735ce5c9e1dfee293f5952e4fd19510a84033567dd4367dfaf8d5b",
+  "bss_size": 4936,
+  "segments": [
+    {
+      "va": 0,
+      "size": 1280
+    },
+    {
+      "va": 4096,
+      "size": 224
+    },
+    {
+      "va": 8192,
+      "size": 208
+    }
+  ],
+  "symbols": {
+    "$x": {
+      "address": 96,
+      "size": 0
+    },
+    "$d": {
+      "address": 4177,
+      "size": 0
+    },
+    "im_mod0": {
+      "address": 8192,
+      "size": 0
+    },
+    "im_dynamic": {
+      "address": 8224,
+      "size": 0
+    },
+    "im_runtime_object": {
+      "address": 12288,
+      "size": 0
+    },
+    "im_rela": {
+      "address": 4140,
+      "size": 0
+    },
+    "im_symtab": {
+      "address": 4096,
+      "size": 0
+    },
+    "im_strtab": {
+      "address": 4120,
+      "size": 0
+    },
+    "im_hash": {
+      "address": 4124,
+      "size": 0
+    },
+    "infinite_magic.c": {
+      "address": 0,
+      "size": 0
+    },
+    "im_ticks": {
+      "address": 13320,
+      "size": 4
+    },
+    "_start": {
+      "address": 0,
+      "size": 0
+    },
+    "im_actor_thunk": {
+      "address": 16,
+      "size": 0
+    },
+    "im_tick": {
+      "address": 96,
+      "size": 760
+    },
+    "im_resume": {
+      "address": 13328,
+      "size": 8
+    },
+    "__bss_start": {
+      "address": 12288,
+      "size": 0
+    },
+    "__bss_end": {
+      "address": 13336,
+      "size": 0
+    },
+    "im_init": {
+      "address": 864,
+      "size": 416
+    },
+    "im_main": {
+      "address": 13312,
+      "size": 8
+    }
+  },
+  "sources": {
+    "build.py": "b4a9366942cad3c0594d240f1ab3902b3fa1c813e5cbf6a29d615872ee95d0cd",
+    "src\\infinite_magic.c": "61b3cabee9ef7b14bdf1a4a93f304843c2f8ae439e52874a5b57b21881123bff",
+    "src\\link.ld": "3c64262315e78bdbee1cbf32fbae5fdfc6893b12974b2dda2e984759aa9350c7",
+    "src\\module.S": "a44d32eaaeb7dc3286644c421c2ee68167bdaae8468510112b24286e20d181a0"
+  },
+  "clang_version": "clang version 23.1.5 (https://github.com/llvm/llvm-project.git 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)",
+  "lld_version": "LLD 23.1.5 (https://github.com/llvm/llvm-project.git 392dfff97d29b59d77e5cac6d4b6ef2585fe7117) (compatible with GNU linkers)",
+  "commands": [
+    [
+      "<HOOKSHOT_BUILDER_TOOLS>\\llvm-mingw\\bin\\clang.exe",
+      "--target=aarch64-none-elf",
+      "-mcpu=cortex-a57",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "<SOURCE_ROOT>\\src\\infinite_magic.c",
+      "-o",
+      "<SOURCE_ROOT>\\out\\build\\infinite_magic.o"
+    ],
+    [
+      "<HOOKSHOT_BUILDER_TOOLS>\\llvm-mingw\\bin\\clang.exe",
+      "--target=aarch64-none-elf",
+      "-mcpu=cortex-a57",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "<SOURCE_ROOT>\\src\\module.S",
+      "-o",
+      "<SOURCE_ROOT>\\out\\build\\module.o"
+    ],
+    [
+      "<HOOKSHOT_BUILDER_TOOLS>\\llvm-mingw\\bin\\ld.lld.exe",
+      "-T",
+      "<SOURCE_ROOT>\\src\\link.ld",
+      "--build-id=none",
+      "--no-undefined",
+      "-o",
+      "<SOURCE_ROOT>\\out\\build\\infinite_magic.elf",
+      "<SOURCE_ROOT>\\out\\build\\module.o",
+      "<SOURCE_ROOT>\\out\\build\\infinite_magic.o"
+    ]
+  ],
+  "_pixelsage_note": "Absolute build-machine paths replaced by <HOOKSHOT_BUILDER_TOOLS> (llvm-mingw tools of Hookshot Builder v3.0.2) and <SOURCE_ROOT> (the original build tree of this SOURCE folder). The copy inside the published ZIP keeps the original paths."
+}

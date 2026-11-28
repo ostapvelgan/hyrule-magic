@@ -1,0 +1,27 @@
+{
+  "name": "Full Magic Radiance v1.0",
+  "family": "magic-radiance",
+  "target_main": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "shared": [
+    "host/pmagic.h",
+    "host/pmagic_core.c",
+    "nx2/pmagic_patches.py"
+  ],
+  "files": [
+    "host/pmagic_magic_radiance.c",
+    "nx2/pmagic_sites/magic-radiance.json"
+  ],
+  "manager_required": false,
+  "rebuild_required": true,
+  "source_hashes": {
+    "host/pmagic.h": "9c0c30e9773aec835c4a21e4c11985c635e83795c617b069563ba41a41ff5ed6",
+    "host/pmagic_core.c": "692ceb4a4176175903169f19537df82a5a9ca0a1489e82a5ea6e2e84e09d746e",
+    "nx2/pmagic_patches.py": "d2257b36d03327cef26e5ebd3d54718203a9ab79cd798fd0fbefe6f94e587b64",
+    "host/pmagic_magic_radiance.c": "bbd3a275d169b5eaf796ff2fb322145a4b29c3f33675a8375a3169a78813fffc",
+    "nx2/pmagic_sites/magic-radiance.json": "173996953b1362ac7e141e2f709cb68d0639cdfe59a39441054fb39e1eac7066"
+  },
+  "version": "1.0",
+  "release_status": "user-tested",
+  "gameplay": "User reports Hookshot/Longshot tests passed 2026-11-21; exact individual matrix not recorded",
+  "license": "GPL-3.0-or-later"
+}

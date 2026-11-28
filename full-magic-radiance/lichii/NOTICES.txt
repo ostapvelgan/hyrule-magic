@@ -1,0 +1,18 @@
+Full Magic Radiance v1.0
+License: GPL-3.0-or-later. See the included unmodified GNU GPL version 3 text.
+PixelSage — Hyrule HUD Suite: project direction, integration, compatibility work,
+user gameplay testing and distribution. OpenAI Codex assisted implementation,
+adaptation, debugging, packaging and documentation.
+Modifications dated 2026-11-21: v1.0 distribution/source/license preparation.
+The existing gameplay instructions/logic are preserved. No game files or saves
+are modified by creating this package. No game assets or native game executable
+are included. A shared listing does not merge the independently installed mods.
+
+Full Magic Radiance is an independent visual-state patch developed for this
+project. This Lichii edition contains no native shared helper module and no
+Wayfarer refill code. New source distribution is GPL-3.0-or-later, consistent
+with the existing native feature's declared license. The game's own animations
+and resources are used in place; no replacement artwork/resources are bundled.
+2026-11-21: add a standalone preferred build wrapper with the exact accepted
+assembly source; emitted IPS is verified byte-identical. Historical generator
+is included for provenance and is not needed by the standalone build command.

@@ -1,0 +1,15 @@
+{
+  "mod": "Full Magic Radiance",
+  "about": "Full positive meter admits the game's BeforeMpUseIn highlight; native fade/GlowLoop follow.",
+  "sites": [
+    {
+      "id": "full_highlight",
+      "kind": "guard",
+      "function": "0x2CFDC0",
+      "at": "0x2CFE7C",
+      "target": "0x2D2B70",
+      "label": "0x2D0434",
+      "host": "pm_magic_radiance_full"
+    }
+  ]
+}

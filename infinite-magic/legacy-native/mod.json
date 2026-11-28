@@ -1,0 +1,27 @@
+{
+  "name": "Infinite Magic v1.0",
+  "family": "infinite-magic",
+  "target_main": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "shared": [
+    "host/pmagic.h",
+    "host/pmagic_core.c",
+    "nx2/pmagic_patches.py"
+  ],
+  "files": [
+    "host/pmagic_infinite_magic.c",
+    "nx2/pmagic_sites/infinite-magic.json"
+  ],
+  "manager_required": false,
+  "rebuild_required": true,
+  "source_hashes": {
+    "host/pmagic.h": "9c0c30e9773aec835c4a21e4c11985c635e83795c617b069563ba41a41ff5ed6",
+    "host/pmagic_core.c": "692ceb4a4176175903169f19537df82a5a9ca0a1489e82a5ea6e2e84e09d746e",
+    "nx2/pmagic_patches.py": "d2257b36d03327cef26e5ebd3d54718203a9ab79cd798fd0fbefe6f94e587b64",
+    "host/pmagic_infinite_magic.c": "8a82c1cd3699ec94c5937c5f69cde39486933d847d93ed6cb4fee106af768a02",
+    "nx2/pmagic_sites/infinite-magic.json": "ce021c96b88729d608026b84ee1132a905536e4f2ca8348e6ff730ff0125430d"
+  },
+  "license": "GPL-3.0-only",
+  "version": "1.0",
+  "release_status": "user-tested",
+  "gameplay": "User reports Hookshot/Longshot tests passed 2026-11-21; exact individual matrix not recorded"
+}

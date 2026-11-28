@@ -1,0 +1,12 @@
+{
+  "mod": "Infinite Magic",
+  "about": "Magic-only port of the verified Lichii refill; no actor-pack replacement or health code.",
+  "sites": [
+    {
+      "id": "player_update",
+      "kind": "entry",
+      "function": "0x49D8C0",
+      "host": "pm_infinite_magic_tick"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "mod": "Full Magic Radiance",
+  "about": "Runtime form of upstream/magic-radiance.json's guard full_highlight (function 0x2CFDC0, at 0x2CFE7C, target 0x2D2B70, label 0x2D0434). Analysis: radiance_rt.c.",
+  "sites": [
+    {
+      "id": "full_highlight",
+      "kind": "callsite",
+      "function": "0x2CFDC0",
+      "callee": "0x2D2B70",
+      "count": 5,
+      "at": "0x2CFE7C",
+      "host": "hhs_rad_full_highlight"
+    }
+  ]
+}
