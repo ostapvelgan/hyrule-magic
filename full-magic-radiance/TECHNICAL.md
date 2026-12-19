@@ -87,3 +87,6 @@ Validate: `python -I -X utf8 validate.py (in the original development folder)`.
 Exact ZIP/files/signatures and checks are recorded in `out/manifest.json` and
 `out/validation.json`. User-controlled install/remove and gameplay steps are in
 the package README. Working tunics/HUD/Infinite Magic files remain untouched.
+
+## Linux `.so` (HSML edition)
+On Linux HSML can relocate the prologue of `f_802f2b70`, so the `.so` hooks that function directly and acts only for the call that returns to `0x802efe80`; on Windows the DLL keeps the call-site patch. The Linux form has no exact-count guard: on another game build, at worst the glow stays off.

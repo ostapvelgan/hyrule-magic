@@ -18,6 +18,12 @@ Older files (archived on the page, MD5 from GameBanana):
 
 Source correspondence and reproducibility: see `docs/SOURCE_STATUS.md`.
 
+## Unreleased
+
+| Version | Description |
+|---|---|
+| 1.1 | Infinite Magic and Full Magic Radiance: native Linux `.so` builds (`hsml/<name>.so`) beside the Windows DLLs, built from the same source. Not yet published; suggested tag `longshot-hsml-v1.1`. |
+
 ## GitHub preservation releases
 
 Downloads: https://github.com/pixel-sage-mods/hyrule-magic/releases

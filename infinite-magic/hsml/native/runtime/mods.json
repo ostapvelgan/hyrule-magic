@@ -38,8 +38,9 @@
                  {
                      "id":  "infmagic",
                      "name":  "Infinite Magic",
-                     "version":  "1.0",
+                     "version":  "1.1",
                      "dll":  "InfiniteMagic.dll",
+                     "so":  "InfiniteMagic.so",
                      "stub_all_sources":  true,
                      "sources":  [
                                      "rt:mods/infinite-magic/upstream/pmagic_core.c",
@@ -63,6 +64,7 @@
                      "name":  "Full Magic Radiance",
                      "version":  "1.0",
                      "dll":  "FullMagicRadiance.dll",
+                     "so":  "FullMagicRadiance.so",
                      "stub_all_sources":  true,
                      "sources":  [
                                      "rt:mods/full-magic-radiance/upstream/pmagic_core.c",

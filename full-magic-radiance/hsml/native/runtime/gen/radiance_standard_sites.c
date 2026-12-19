@@ -3,6 +3,7 @@
 
 int hhs_rad_full_highlight(Ctx *c);
 
+#ifdef _WIN32
 static A64Fn orig_cs_802efdc0_802f2b70;   /* the callee itself */
 static uint64_t det_cs_802efdc0_802f2b70(Ctx *c) {   /* full_highlight: 5 call(s) from f_802efdc0 */
     if (hhs_rt_active) {
@@ -11,12 +12,24 @@ static uint64_t det_cs_802efdc0_802f2b70(Ctx *c) {   /* full_highlight: 5 call(s
     orig_cs_802efdc0_802f2b70(c);
     return c->x[0];
 }
+#else
+static A64Fn orig_802f2b70;
+static uint64_t det_802f2b70(Ctx *c) {   /* full_highlight: entry hook on the callee, filtered by x30 */
+    if (hhs_rt_active && c->x[30] == 0x802efe80ULL && hhs_rad_full_highlight(c)) return c->x[0];
+    orig_802f2b70(c);
+    return c->x[0];
+}
+#endif
 
 void f_802efdc0(Ctx *c) { a64_lookup(0x802efdc0ULL)(c); }
 void f_802f2b70(Ctx *c) { a64_lookup(0x802f2b70ULL)(c); }
 
 static const HhsRtHook hooks[] = {
+#ifdef _WIN32
     {0x802efdc0ULL, HHS_RT_CALLSITES, (void *)det_cs_802efdc0_802f2b70, &orig_cs_802efdc0_802f2b70, "full_highlight", 0x802f2b70ULL, 5},
+#else
+    {0x802f2b70ULL, HHS_RT_ENTRY, (void *)det_802f2b70, &orig_802f2b70, "full_highlight"},
+#endif
 };
 static const char *const host_symbols[] = {NULL};
-const HhsRtMod hhs_rt_mod = {"Full Magic Radiance", "1.0", "Standard", hooks, 1, host_symbols, NULL};
+const HhsRtMod hhs_rt_mod = {"Full Magic Radiance", "1.1", "Standard", hooks, 1, host_symbols, NULL};

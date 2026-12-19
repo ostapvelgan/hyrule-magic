@@ -25,8 +25,8 @@ Credit: please mention "Based on … by PixelSage" and link the GameBanana page 
 |---|---|---|
 | Python | 3.13 (3.10+ works) | `pip install keystone-engine==0.9.2 unicorn zstandard Pillow` (install these Python dependencies yourself) |
 | llvm-mingw (clang + LLD) | 23.1.5 (the one Longshot 3.0.0's launcher installs) | other versions build working but not byte-identical binaries |
-| Windows PowerShell | 5.1 | HSML build scripts |
-| HSML | 1.3.0 / 2.0.0 | only to *run* the HSML edition (https://gamebanana.com/mods/741559) |
+| Windows PowerShell or PowerShell 7 | 5.1 / 7 (7 required on Linux) | HSML build scripts |
+| HSML | 1.3.0 / 2.0.0 (Windows); 2.1+ (Linux) | only to *run* the HSML edition (https://gamebanana.com/mods/741559) |
 
 **Game-derived inputs you must provide yourself (never included, never commit them):** from your own legally obtained dump of
 *The Legend of Zelda: Ocarina of Time* (Switch 2, title 0400486024DEC000, update v131072, main Build ID E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348):
@@ -43,6 +43,7 @@ python infinite-magic\lichii\SOURCE\build.py --clang $env:HHS_LLVM_MINGW\bin\cla
 cd infinite-magic\hsml;      powershell -ExecutionPolicy Bypass -File native\runtime\build.ps1 -Only infmagic   # -> native\runtime\out
 cd ..\..\full-magic-radiance\hsml; powershell -ExecutionPolicy Bypass -File native\runtime\build.ps1 -Only radiance
 ```
+Linux: both HSML mods also build as native `.so` files (`build.ps1 -Release` under PowerShell 7, load-tested in CI) for Triforce through HSML's native Linux loader; version 1.1, not yet published (see `INSTALL.md`, `BUILDING.md`). Full Magic Radiance's `.so` hooks `f_802f2b70` directly on Linux (see `full-magic-radiance/TECHNICAL.md`).
 Expected results and which published file each build reproduces byte-for-byte: `docs/SOURCE_STATUS.md`. Full details: `BUILDING.md`.
 
 | Folder | Content |

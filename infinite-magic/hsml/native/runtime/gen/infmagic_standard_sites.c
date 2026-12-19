@@ -15,4 +15,4 @@ static const HhsRtHook hooks[] = {
     {0x804bd8c0ULL, HHS_RT_ENTRY, (void *)det_804bd8c0, &orig_804bd8c0, "player_update"},
 };
 static const char *const host_symbols[] = {NULL};
-const HhsRtMod hhs_rt_mod = {"Infinite Magic", "1.0", "Standard", hooks, 1, host_symbols, NULL};
+const HhsRtMod hhs_rt_mod = {"Infinite Magic", "1.1", "Standard", hooks, 1, host_symbols, NULL};

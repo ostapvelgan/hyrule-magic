@@ -12,7 +12,9 @@ Runtime-only kind, for a guard whose analysis is written down (a runtime site fi
   callsite        "function", "callee", "count", "at", "host": the runtime redirects the `count` direct calls from
                   `function` to `callee` (HSML cannot hook the callee); for the call at `at` (x30 = main + at + 4) the
                   int host(c) runs first, and nonzero returns without the callee (the host did the call's work and set
-                  what the guard's branch reads). Every other call goes straight on.
+                  what the guard's branch reads). Every other call goes straight on. Linux has no call-site patch: there
+                  (under #else) the same site is an entry hook on the callee that runs the host only when x30 is the
+                  site's return address, and calls the callee otherwise; the Windows text stays under #ifdef _WIN32.
 
 Also: an f_<guest> definition for each lifted function the mod's sources call by name (the native build links them to
 the port's lifted code; here they go through a64_lookup, which gives this mod's own hooks' originals).
@@ -119,6 +121,9 @@ def main():
         out.append("    return c->x[0];")
         out.append("}")
     for (cg, ce), h in sorted(calls.items()):
+        if ce in hooks:
+            raise SystemExit("f_%x is the callee of a callsite site and also hooked by another site" % ce)
+        out.append("#ifdef _WIN32")   # Windows: the call-site patch (HHS_RT_CALLSITES)
         out.append("static A64Fn orig_cs_%x_%x;   /* the callee itself */" % (cg, ce))
         out.append("static uint64_t det_cs_%x_%x(Ctx *c) {   /* %s: %d call(s) from f_%x */" % (cg, ce, ", ".join(h["ids"]), h["count"], cg))
         out.append("    if (hhs_rt_active) {")
@@ -128,6 +133,15 @@ def main():
         out.append("    orig_cs_%x_%x(c);" % (cg, ce))
         out.append("    return c->x[0];")
         out.append("}")
+        out.append("#else")   # Linux: an entry hook on the callee, filtered by the return address (x30)
+        out.append("static A64Fn orig_%x;" % ce)
+        out.append("static uint64_t det_%x(Ctx *c) {   /* %s: entry hook on the callee, filtered by x30 */" % (ce, ", ".join(h["ids"])))
+        for ret, host in h["calls"]:
+            out.append("    if (hhs_rt_active && c->x[30] == 0x%xULL && %s(c)) return c->x[0];" % (ret, host))
+        out.append("    orig_%x(c);" % ce)
+        out.append("    return c->x[0];")
+        out.append("}")
+        out.append("#endif")
     out.append("")
     for name in sorted(referenced):
         out.append("void f_%s(Ctx *c) { a64_lookup(0x%sULL)(c); }" % (name, name))
@@ -136,9 +150,16 @@ def main():
     for g, h in sorted(hooks.items()):
         kind = {"entry": "HHS_RT_ENTRY", "entry_replace": "HHS_RT_ENTRY_REPLACE", "callee": "HHS_RT_CALLEE"}[h["kind"]]
         out.append('    {0x%xULL, %s, (void *)det_%x, &orig_%x, "%s"},' % (g, kind, g, g, ", ".join(h["ids"])))
+    if calls:
+        out.append("#ifdef _WIN32")
     for (cg, ce), h in sorted(calls.items()):
         out.append('    {0x%xULL, HHS_RT_CALLSITES, (void *)det_cs_%x_%x, &orig_cs_%x_%x, "%s", 0x%xULL, %d},' % (
             cg, cg, ce, cg, ce, ", ".join(h["ids"]), ce, h["count"]))
+    if calls:
+        out.append("#else")
+        for (cg, ce), h in sorted(calls.items()):
+            out.append('    {0x%xULL, HHS_RT_ENTRY, (void *)det_%x, &orig_%x, "%s"},' % (ce, ce, ce, ", ".join(h["ids"])))
+        out.append("#endif")
     out.append("};")
     syms = "".join('"%s", ' % s for s in a.host_symbol)
     out.append("static const char *const host_symbols[] = {%sNULL};" % syms)

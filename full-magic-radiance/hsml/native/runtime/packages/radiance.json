@@ -1,6 +1,6 @@
 {
     "build":  "radiance",
-    "display_version":  "1.0",
+    "display_version":  "1.1",
     "license_file":  "rt:mods/full-magic-radiance/LICENSE.txt",
     "source_archive":  true,
     "source_extra":  [
@@ -14,7 +14,8 @@
                           "Full Magic Radiance\u0027s gameplay code (native/runtime/mods/full-magic-radiance/upstream/) is the released v1.0 source,",
                           "byte for byte. radiance_rt.c and radiance-runtime.json are the runtime form of its native guard site (the analysis",
                           "is written in radiance_rt.c); hhs_rt.c\u0027s HHS_RT_CALLSITES redirects the guarded calls. tests/callsite_harness.c",
-                          "checks that mechanism offline; tools/scan_callsites.py lists the call sites in an exe."
+                          "checks that mechanism offline; tools/scan_callsites.py lists the call sites in an exe.",
+                          "On Linux the .so hooks f_802f2b70 directly (HSML can relocate its prologue there) and runs the mod only for the call whose return address is the guarded one, so no call-site patching is needed."
                       ],
     "license_statement":  [
                               "Full Magic Radiance (HSML edition). License: GPL-3.0-or-later. See LICENSE.txt, the unmodified GNU GPL version 3 text.",
@@ -54,7 +55,7 @@
                     "schema":  "hhs-package/1",
                     "id":  "pixelsage.full-magic-radiance",
                     "name":  "Full Magic Radiance",
-                    "version":  "1.0.0",
+                    "version":  "1.1.0",
                     "authors":  [
                                     "PixelSage"
                                 ],
@@ -122,6 +123,13 @@
                                                                               "level":  "gameplay",
                                                                               "date":  "2026-11-22",
                                                                               "note":  "User play test on a stock exe (migrated from native with the Manager) with HSML 1.3.0, all six Hyrule HUD Suite HSML mods installed together; same DLL as on Hookshot."
+                                                                          },
+                                                                          {
+                                                                              "platform":  "triforce",
+                                                                              "version":  "v1.0",
+                                                                              "level":  "gameplay",
+                                                                              "date":  "2026-12-19",
+                                                                              "note":  "User play test of the Linux .so on Triforce v1.0 built from source, with HSML\u0027s native Linux loader: the meter glowed when full, stopped when magic was spent and glowed again on refill (alone); with Infinite Magic\u0027s Linux .so loaded as well the meter stayed full and glowed nearly the whole time; stacked with HUD of Time\u0027s, Hyrule Armory\u0027s, Hyrule Masquerade\u0027s, the rupee counter\u0027s and other Linux .so mods."
                                                                           }
                                                                       ]
                                                      }
@@ -134,7 +142,7 @@
                                           "verified":  [
 
                                                        ],
-                                          "notes":  "The 5 call sites in f_802efdc0 (main+0x2CFDC0) checked offline in Hookshot 3.0.2 and Longshot 3.0.0; the patch mechanism checked by an offline harness. Not yet loaded in game. Triforce: offered untested (the suite has not played it there; community testing welcome). Every hook is still checked first."
+                                          "notes":  "The 5 call sites in f_802efdc0 (main+0x2CFDC0) checked offline in Hookshot 3.0.2 and Longshot 3.0.0; the patch mechanism checked by an offline harness. Not yet loaded in game. Triforce: the Linux .so was play-tested on Triforce v1.0; it needs HSML 2.1 or newer\u0027s native Linux loader. The Windows DLL on Triforce is untested. Every hook is still checked first."
                                       },
                     "icon":  "sparkle",
                     "category":  "Magic"

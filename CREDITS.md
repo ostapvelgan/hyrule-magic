@@ -11,3 +11,4 @@
 - **Longshot** (Magic Bean) — GPL-3.0-or-later; `hos.h` re-declares Longshot/Hookshot's host interface. https://git.magicbean.dev/MagicBeanDev/Longshot
 - **a64-kit** guest model (via Longshot/Hookshot; translator from suyu, GPL-2.0-or-later) — the register-context layout `hos.h` mirrors.
 - **Hookshot** — the recompilation the HSML editions were first played on.
+- **ostapvelgan** — Linux port (native `.so` build, CI)

@@ -1,6 +1,6 @@
 {
     "build":  "infmagic",
-    "display_version":  "1.0",
+    "display_version":  "1.1",
     "license_file":  "rt:mods/infinite-magic/LICENSE.txt",
     "source_archive":  true,
     "source_extra":  [
@@ -47,7 +47,7 @@
                     "schema":  "hhs-package/1",
                     "id":  "pixelsage.infinite-magic",
                     "name":  "Infinite Magic",
-                    "version":  "1.0.0",
+                    "version":  "1.1.0",
                     "authors":  [
                                     "PixelSage",
                                     "MelianLuthien (Wayfarer, original magic refill)"
@@ -120,6 +120,13 @@
                                                                               "level":  "gameplay",
                                                                               "date":  "2026-11-22",
                                                                               "note":  "User play test on a stock exe (migrated from native with the Manager) with HSML 1.3.0, all six Hyrule HUD Suite HSML mods installed together; same DLL as on Hookshot."
+                                                                          },
+                                                                          {
+                                                                              "platform":  "triforce",
+                                                                              "version":  "v1.0",
+                                                                              "level":  "gameplay",
+                                                                              "date":  "2026-12-19",
+                                                                              "note":  "User play test of the Linux .so on Triforce v1.0 built from source, with HSML\u0027s native Linux loader: magic stayed full while Link used it; with Full Magic Radiance\u0027s Linux .so loaded as well the meter glowed nearly the whole time; stacked with HUD of Time\u0027s, Hyrule Armory\u0027s, Hyrule Masquerade\u0027s, the rupee counter\u0027s and other Linux .so mods."
                                                                           }
                                                                       ]
                                                      }
@@ -132,7 +139,7 @@
                                           "verified":  [
 
                                                        ],
-                                          "notes":  "Hook (player update, main+0x49D8C0) checked offline against Hookshot 3.0.2 and Longshot 3.0.0 executables. Not yet loaded in game. Triforce: offered untested (the suite has not played it there; community testing welcome). Every hook is still checked first."
+                                          "notes":  "Hook (player update, main+0x49D8C0) checked offline against Hookshot 3.0.2 and Longshot 3.0.0 executables. Not yet loaded in game. Triforce: the Linux .so was play-tested on Triforce v1.0; it needs HSML 2.1 or newer\u0027s native Linux loader. The Windows DLL on Triforce is untested. Link shows the game\u0027s green \"magic being restored\" glow each time magic is used and refilled (near permanent with the Lens of Truth on): it comes from the unchanged 1.0 refill, which calls the game\u0027s own meter fill. Every hook is still checked first."
                                       },
                     "icon":  "infinity",
                     "category":  "Magic"
